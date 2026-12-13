@@ -1,5 +1,5 @@
 // Références DOM
-const textInput = document.querySelector('textarea#chat');
+const textInput = document.querySelector('input#chat');
 // const analyseBtn = document.querySelector('button#analyse');
 const resultEmotBtn = document.querySelector('button#result-emot');
 const resultSondageBtn = document.querySelector('button#result-sondage');
@@ -57,25 +57,27 @@ function showClassement(title, classement) {
     document.body.appendChild(div);
 }
 
-function setResults() {
-    const chat = textInput.value;
+textInput.addEventListener('change', async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const chat = await file.text();
     const decomposition = decompose(chat);
     const sorted = sortByPerson(decomposition)
     results = analyse(sorted);
-}
+});
 
 // Event Listeners
 resultEmotBtn.addEventListener('click', () => {
-    if (Object.keys(results).length === 0) {
+    /*if (Object.keys(results).length === 0) {
         setResults();
-    }
+    }*/
     showClassement(resultEmotBtn.innerText, results.emot);
 });
 
 resultSondageBtn.addEventListener('click', () => {
-    if (Object.keys(results).length === 0) {
+    /*if (Object.keys(results).length === 0) {
         setResults();
-    }
+    }*/
     showClassement(resultSondageBtn.innerText, results.sondages);
 })
 

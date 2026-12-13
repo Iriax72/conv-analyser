@@ -9,14 +9,14 @@ body {
     grid-template-rows: 65% 35%;
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
-        "txtarea txtarea"
+        "input input"
         "results results";
     box-sizing: border-box;
     background: #777;
 }
 
-textarea {
-    grid-area: txtarea;
+input#chat {
+    grid-area: input;
     margin: 15px;
 }
 
