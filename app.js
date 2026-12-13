@@ -3,9 +3,10 @@ const textInput = document.querySelector('textarea#chat');
 const analyseBtn = document.querySelector('button#analyse');
 const resultEmotBtn = document.querySelector('button#result-emot');
 const resultSondageBtn = document.querySelector('button#result-sondage');
+// const resultsContainer = document.querySelector('div#results');
 
 // Regex
-const messageRegex = /^\[(\d{2}\.\d{2}\.\d{2}) (\d{2}:\d{2}:\d{2})\] (.*?): \u200E(.*?)\r?\n$/gmu;
+const messageRegex = /^\[(\d{2}\.\d{2}\.\d{2}) (\d{2}:\d{2}:\d{2})\] (.*?): \u200E(.*?)(?:\r?\n|$)/gmu;
 const emotRegex = /\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?(?:\u200D\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?)*/gu;
 const sondageRegex = /^SONDAGE  :\n(?:.*?)\n(?:\u200EOPTION  : (?:.*?) \(\d+ votes?\)\n?)*$/u;
 
@@ -98,7 +99,7 @@ function sortByPerson(decomposition) {
 
 function analyse(sorted) {
     const results = {
-        emots: {},
+        emot: {},
         sondages: {}
     }
     Object.entries(sorted).forEach(([person, messages]) => {
@@ -106,10 +107,10 @@ function analyse(sorted) {
             // Emojis
             const emojis = [...message.content.matchAll(emotRegex)];
             if (emojis.length > 0) {
-                if (!isNumber(results.emots[person])) {
-                    results.emots[person] = emojis.length;
+                if (!isNumber(results.emot[person])) {
+                    results.emot[person] = emojis.length;
                 } else {
-                    results.emots[person] += emojis.length;
+                    results.emot[person] += emojis.length;
                 }
             }
             // Sondages
