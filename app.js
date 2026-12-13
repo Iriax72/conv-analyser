@@ -6,9 +6,9 @@ const resultSondageBtn = document.querySelector('button#result-sondage');
 // const resultsContainer = document.querySelector('div#results');
 
 // Regex
-const messageRegex = /^\[(\d{2}\.\d{2}\.\d{2}) (\d{2}:\d{2}:\d{2})\] (.*?): \u200E(.*?)(?:\r?\n|$)/gmu;
+const messageRegex = /^\u200E?\[(\d{2}\.\d{2}\.\d{2}) (\d{2}:\d{2}:\d{2})\] (.*?): \u200E?(.*?)(?:\r?\n)/gmu;
 const emotRegex = /\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?(?:\u200D\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?)*/gu;
-const sondageRegex = /^SONDAGE  :\n(?:.*?)\n(?:\u200EOPTION  : (?:.*?) \(\d+ votes?\)\n?)*$/u;
+const sondageRegex = /^SONDAGE  :\n(?:.*?)\n(?:\u200EOPTION  : (?:.*?) \(\d+ votes?\)(?:\n|$))+$/u;
 
 // Init
 let results = {
@@ -45,11 +45,16 @@ function showClassement(title, classement) {
     div.appendChild(h2);
 
     const ul = document.createElement('ul');
-    Object.entries(classement).forEach(([person, stat]) => {
-        const li = document.createElement('li');
-        li.innerText = person + ': ' + stat;
-        ul.appendChild(li);
-    });
+    const entries = Object.entries(classement);
+    if (entries.length === 0) {
+        ul.innerText = "Aucune donnée trouvée";
+    } else {
+        entries.forEach(([person, stat]) => {
+            const li = document.createElement('li');
+            li.innerText = person + ': ' + stat;
+            ul.appendChild(li);
+        });
+    }
     div.appendChild(ul);
 
     document.body.appendChild(div);
@@ -73,16 +78,25 @@ resultSondageBtn.addEventListener('click', () => {
 
 // Fonctionnement
 function decompose(chat) {
-    // const regex = /^\[(\d{2}\.\d{2}\.\d{2}) (\d{2}:\d{2}:\d{2})\] (.*?): (.*?)$/gm;
     const decomposition = [];
-    for (const match of chat.matchAll(messageRegex)) {
+    const matches = [...chat.matchAll(messageRegex)];
+
+    matches.forEach((match, index) => {
+        const contentStart = match.index + match[0].length;
+        const contentEnd = index + 1 < matches.length
+            ? matches[index + 1].index
+            : chat.length;
+        let content = chat.slice(contentStart, contentEnd);
+        content = content.replace(/^(\r?\n)/u, '');
+        content = content.replace(/\r?\n$/u, '');
+
         decomposition.push({
             date: match[1],
             hour: match[2],
             person: match[3],
-            content: match[4]
+            content: (match[4] + content).replace(/^\u200e/u, '')
         });
-    }
+    });
     return decomposition;
 }
 
