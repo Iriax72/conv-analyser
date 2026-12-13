@@ -133,7 +133,7 @@ function analyse(sorted) {
     const results = {
         emot: {},
         sondages: {},
-        links: {}
+        link: {}
     }
     Object.entries(sorted).forEach(([person, messages]) => {
         messages.forEach(message => {
@@ -156,12 +156,12 @@ function analyse(sorted) {
                 }
             }
             // Liens
-            const links = [...message.content.matchAll(linkRegex)];
-            if (links.length > 0) {
+            const link = [...message.content.matchAll(linkRegex)];
+            if (link.length > 0) {
                 if (!isNumber(results.link[person])) {
-                    results.link[person] = links.length;
+                    results.link[person] = link.length;
                 } else {
-                    results.link[person] += links.length;
+                    results.link[person] += link.length;
                 }
             }
         });
