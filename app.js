@@ -1,6 +1,6 @@
 // Références DOM
 const textInput = document.querySelector('textarea#chat');
-const analyseBtn = document.querySelector('button#analyse');
+// const analyseBtn = document.querySelector('button#analyse');
 const resultEmotBtn = document.querySelector('button#result-emot');
 const resultSondageBtn = document.querySelector('button#result-sondage');
 // const resultsContainer = document.querySelector('div#results');
@@ -11,10 +11,7 @@ const emotRegex = /\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?(?:\u
 const sondageRegex = /^SONDAGE  :\n(?:.*?)\n(?:\u200EOPTION  : (?:.*?) \(\d+ votes?\)(?:\n|$))+$/u;
 
 // Init
-let results = {
-    emot: {},
-    sondages: {}
-}
+let results = {}
 
 // Usefull
 function isNumber(any) {
@@ -60,19 +57,25 @@ function showClassement(title, classement) {
     document.body.appendChild(div);
 }
 
-// Event Listener
-analyseBtn.addEventListener('click', () => {
+function setResults() {
     const chat = textInput.value;
     const decomposition = decompose(chat);
     const sorted = sortByPerson(decomposition)
     results = analyse(sorted);
-});
+}
 
+// Event Listeners
 resultEmotBtn.addEventListener('click', () => {
+    if (Object.keys(results).length === 0) {
+        setResults();
+    }
     showClassement(resultEmotBtn.innerText, results.emot);
 });
 
 resultSondageBtn.addEventListener('click', () => {
+    if (Object.keys(results).length === 0) {
+        setResults();
+    }
     showClassement(resultSondageBtn.innerText, results.sondages);
 })
 
