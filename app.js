@@ -3,12 +3,14 @@ const textInput = document.querySelector('input#chat');
 // const analyseBtn = document.querySelector('button#analyse');
 const resultEmotBtn = document.querySelector('button#result-emot');
 const resultSondageBtn = document.querySelector('button#result-sondage');
+const resultsLinkBtn = document.querySelector('button#result-link');
 // const resultsContainer = document.querySelector('div#results');
 
 // Regex
 const messageRegex = /^\u200E?\[(\d{2}\.\d{2}\.\d{2}) (\d{2}:\d{2}:\d{2})\] (.*?): \u200E?(.*?)(?:\r?\n)/gmu;
 const emotRegex = /\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?(?:\u200D\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?)*/gu;
 const sondageRegex = /^SONDAGE  :\n(?:.*?)\n(?:\u200EOPTION  : (?:.*?) \(\d+ votes?\)(?:\n|$))+$/u;
+const linkRegex = /https?:\/\/.+?(?:\/(?:.*?)(?:$|(?= |\n|\r))|$|(?= |\n|\r))/g;
 
 // Init
 let results = {}
@@ -81,6 +83,10 @@ resultSondageBtn.addEventListener('click', () => {
     showClassement(resultSondageBtn.innerText, results.sondages);
 })
 
+resultsLinkBtn.addEventListener('click', () => {
+    showClassement(resultsLinkBtn.innerText, results.link);
+});
+
 // Fonctionnement
 function decompose(chat) {
     const decomposition = [];
@@ -146,6 +152,15 @@ function analyse(sorted) {
                     results.sondages[person] = 1;
                 } else {
                     results.sondages[person] += 1;
+                }
+            }
+            // Liens
+            const links = [...message.content.matchAll(linkRegex)];
+            if (links.length > 0) {
+                if (!isNumber(results.link[person])) {
+                    results.link[person] = links.length;
+                } else {
+                    results.link[person] += links.length;
                 }
             }
         });
