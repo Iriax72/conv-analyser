@@ -132,7 +132,8 @@ function sortByPerson(decomposition) {
 function analyse(sorted) {
     const results = {
         emot: {},
-        sondages: {}
+        sondages: {},
+        links: {}
     }
     Object.entries(sorted).forEach(([person, messages]) => {
         messages.forEach(message => {
