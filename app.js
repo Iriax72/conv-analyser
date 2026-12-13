@@ -1,16 +1,16 @@
 // Références DOM
 const textInput = document.querySelector('input#chat');
-// const analyseBtn = document.querySelector('button#analyse');
 const resultEmotBtn = document.querySelector('button#result-emot');
 const resultSondageBtn = document.querySelector('button#result-sondage');
 const resultsLinkBtn = document.querySelector('button#result-link');
-// const resultsContainer = document.querySelector('div#results');
+const resultCapslock = document.querySelector('button#result-capslock');
 
 // Regex
 const messageRegex = /^\u200E?\[(\d{2}\.\d{2}\.\d{2}) (\d{2}:\d{2}:\d{2})\] (.*?): \u200E?(.*?)(?:\r?\n)/gmu;
 const emotRegex = /\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?(?:\u200D\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?)*/gu;
 const sondageRegex = /^SONDAGE  :\n(?:.*?)\n(?:\u200EOPTION  : (?:.*?) \(\d+ votes?\)(?:\n|$))+$/u;
 const linkRegex = /https?:\/\/.+?(?:\/(?:.*?)(?:$|(?= |\n|\r))|$|(?= |\n|\r))/g;
+const capslockRegex = /^[A-Z][A-Z ]+$/;
 
 // Init
 let results = {}
@@ -59,6 +59,7 @@ function showClassement(title, classement) {
     document.body.appendChild(div);
 }
 
+// Event Listeners
 textInput.addEventListener('change', async (event) => {
     const file = event.target.files[0];
     if (!file) return;
@@ -68,24 +69,21 @@ textInput.addEventListener('change', async (event) => {
     results = analyse(sorted);
 });
 
-// Event Listeners
 resultEmotBtn.addEventListener('click', () => {
-    /*if (Object.keys(results).length === 0) {
-        setResults();
-    }*/
     showClassement(resultEmotBtn.innerText, results.emot);
 });
 
 resultSondageBtn.addEventListener('click', () => {
-    /*if (Object.keys(results).length === 0) {
-        setResults();
-    }*/
     showClassement(resultSondageBtn.innerText, results.sondages);
 })
 
 resultsLinkBtn.addEventListener('click', () => {
     showClassement(resultsLinkBtn.innerText, results.link);
 });
+
+resultCapslock.addEventListener('click', () => {
+    showClassement(resultCapslock.innerText, results.capslock);
+})
 
 // Fonctionnement
 function decompose(chat) {
@@ -133,7 +131,8 @@ function analyse(sorted) {
     const results = {
         emot: {},
         sondages: {},
-        link: {}
+        link: {},
+        capslock: {}
     }
     Object.entries(sorted).forEach(([person, messages]) => {
         messages.forEach(message => {
@@ -162,6 +161,15 @@ function analyse(sorted) {
                     results.link[person] = link.length;
                 } else {
                     results.link[person] += link.length;
+                }
+            }
+            // Caps lock
+            const isCapslock = [...capslockRegex.test(message.content)];
+            if (isCapslock) {
+                if (!isNumber(results.capslock[person])) {
+                    results.capslock[person] = 1;
+                } else {
+                    results.capslock[person] += 1;
                 }
             }
         });
