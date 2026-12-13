@@ -31,6 +31,7 @@ function isNumber(any) {
 
 function showClassement(title, classement) {
     const div = document.createElement('div');
+    div.classList.add('classement')
 
     const crossBtn = document.createElement('button');
     crossBtn.innerText = 'X';
