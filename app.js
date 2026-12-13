@@ -36,7 +36,7 @@ function showClassement(title, classement) {
     const crossBtn = document.createElement('button');
     crossBtn.innerText = 'X';
     crossBtn.addEventListener('click', () => {
-        document.removeChild(div);
+        div.remove();
     });
     div.appendChild(crossBtn);
 
@@ -52,7 +52,7 @@ function showClassement(title, classement) {
     });
     div.appendChild(ul);
 
-    document.appendChild(div);
+    document.body.appendChild(div);
 }
 
 // Event Listener
