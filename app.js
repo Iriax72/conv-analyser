@@ -93,11 +93,17 @@ function decompose(chat) {
         content = content.replace(/^(\r?\n)/u, '');
         content = content.replace(/\r?\n$/u, '');
 
+        const firstLine = match[4].replace(/^\u200e/u, '');
+        content = content
+            ? firstLine + '\n' + content
+            : firstLine;
+        content = content.replace(/\r\n/gu, '\n');
+
         decomposition.push({
             date: match[1],
             hour: match[2],
             person: match[3],
-            content: (match[4] + content).replace(/^\u200e/u, '')
+            content: content
         });
     });
     return decomposition;
