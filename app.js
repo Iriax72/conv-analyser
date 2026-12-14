@@ -46,7 +46,7 @@ function showClassement(title, classement) {
     div.appendChild(h2);
 
     const ul = document.createElement('ul');
-    const entries = Object.entries(classement);
+    const entries = Object.entries(classement).sort(([, a], [, b]) => b - a);
     if (entries.length === 0) {
         ul.innerText = "Aucune donnée trouvée";
     } else {
