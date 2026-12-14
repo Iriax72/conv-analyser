@@ -20,11 +20,12 @@ input#chat {
 div#results {
     margin: 15px;
     display: grid;
-    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
 }
 
 div#results button {
-    margin: 6px;
+    margin: 0;
     background: #fff;
     color: black;
     width: 100%;
