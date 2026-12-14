@@ -4,7 +4,7 @@ const resultEmotBtn = document.querySelector('button#result-emot');
 const resultSondageBtn = document.querySelector('button#result-sondage');
 const resultsLinkBtn = document.querySelector('button#result-link');
 const resultCapslock = document.querySelector('button#result-capslock');
-const resultSoloEmots = document.querySelector('buttom#solo-emots')
+const resultSoloEmots = document.querySelector('button#solo-emots')
 
 // Regex
 const messageRegex = /^\u200E?\[(\d{2}\.\d{2}\.\d{2}) (\d{2}:\d{2}:\d{2})\] (.*?): \u200E?(.*?)(?:\r?\n)/gmu;
@@ -12,7 +12,7 @@ const emotRegex = /\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?(?:\u
 const sondageRegex = /^SONDAGE  :\n(?:.*?)\n(?:\u200EOPTION  : (?:.*?) \(\d+ votes?\)(?:\n|$))+$/u;
 const linkRegex = /https?:\/\/.+?(?:\/(?:.*?)(?:$|(?= |\n|\r))|$|(?= |\n|\r))/g;
 const capslockRegex = /^[A-Z][A-Z ]+$/;
-const soloEmotsRegex = /^\p{Extended_Pictographic}(?:\u{1D3FB}-\u{1F3FF}|\uFE0F)?(?:\u200D\p{Extended_Pictographix}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?)+$/u;
+const soloEmotsRegex = /^(?:\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?(?:\u200D\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?)*)+$/u;
 
 // Init
 let results = {}
