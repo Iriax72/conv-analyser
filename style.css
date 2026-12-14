@@ -1,3 +1,10 @@
+:root {
+    --primary-color: #315f7b;
+    --dark-primary-color: #113f5b;
+    --secondary-color: #bb5f3f;
+    --white: #eff;
+}
+
 html,
 body {
     height: 100%;
@@ -5,19 +12,32 @@ body {
 }
 
 body {
+    padding: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: start;
     box-sizing: border-box;
-    background: #777;
+    background: var(--dark-primary-color);
+}
+
+/* Input */
+
+div#chat-input-container {
+    background: var(--primary-color);
+    width: 100%;
 }
 
 input#chat {
     margin: 15px;
+    min-width: 60px;
+    min-height: 60px;
 }
 
+/* Bouttons d'analyse */
+
 div#results {
+    background: var(--primary-color);
     margin: 15px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -25,12 +45,15 @@ div#results {
 }
 
 div#results button {
+    border-radius: 3px;
     margin: 0;
-    background: #fff;
-    color: black;
+    background: var(--white);
+    color: var(--primary-color);
     width: 100%;
     min-height: 70px;
 }
+
+/* Popup classement */
 
 div.classement {
     padding: 10px;
@@ -40,9 +63,9 @@ div.classement {
     left: 8vw;
     width: 84vw;
     height: calc(100vh - 16vw);
-    background: #333;
-    color: white;
-    border: 3px solid white;
+    background: var(--primary-color);
+    color: var(--white);
+    border: 3px solid var(--secondary-color);
     border-radius: 6px;
     display: flex;
     flex-direction: column;
@@ -58,8 +81,5 @@ div.classement ul {
     flex-direction: column;
     justify-content: start;
     align-items: flex-start;
-}
-
-div.classement ul * {
-    text-decoration: none;
+    list-style: none;
 }

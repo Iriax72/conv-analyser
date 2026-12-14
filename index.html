@@ -8,10 +8,13 @@
     <script src="./app.js" defer></script>
 </head>
 <body>
-    <input type="file" id="chat" accept=".txt">
+    <div id="chat-input-container">
+        <label for="chat">Entrer le fichier à analyser</label>
+        <input type="file" id="chat" accept=".txt">
+    </div>
     <div id="results">
         <button type="button" id="result-emot">Qui envoie le + d'emojis 🧐🧐</button>
-        <button type="button" id="result-sondage">Qui est le grand organisateur ??</button>
+        <button type="button" id="result-sondage">Qui est le grand organisateur ❓❓</button>
         <button type="button" id="result-link">Qui spam les liens chelous ? 📟💻</button>
         <button type="button" id="result-capslock">QUI CAPS LOCK ??</button>
         <button type="button" id="solo-emots">Qui envoie des messages avec juste des emojis 🤨</button>
