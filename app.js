@@ -217,9 +217,9 @@ function analyse(sorted) {
             const biereMentions = [...message.content.matchAll(biereRegex)];
             if (biereMentions.length > 0) {
                 if (!isNumber(results.biere[person])) {
-                    results.biere[person] = biereMentions;
+                    results.biere[person] = biereMentions.length;
                 } else {
-                    results.biere[person] += biereMentions;
+                    results.biere[person] += biereMentions.length;
                 }
             }
         });
