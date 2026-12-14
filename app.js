@@ -164,7 +164,7 @@ function analyse(sorted) {
                 }
             }
             // Caps lock
-            const isCapslock = [...capslockRegex.test(message.content)];
+            const isCapslock = capslockRegex.test(message.content);
             if (isCapslock) {
                 if (!isNumber(results.capslock[person])) {
                     results.capslock[person] = 1;
