@@ -4,7 +4,12 @@ const resultEmotBtn = document.querySelector('button#result-emot');
 const resultSondageBtn = document.querySelector('button#result-sondage');
 const resultsLinkBtn = document.querySelector('button#result-link');
 const resultCapslock = document.querySelector('button#result-capslock');
-const resultSoloEmots = document.querySelector('button#solo-emots')
+const resultSoloEmots = document.querySelector('button#solo-emots');
+const resultDodoBtn = document.querySelector('button#dodo');
+const resultBiereBtn = document.querySelector('button#biere');
+
+// Valeurs arbitraires
+const dodoHours = [23, 0, 1, 2, 3, 4, 5, 6]
 
 // Regex
 const messageRegex = /^\u200E?\[(\d{2}\.\d{2}\.\d{2}) (\d{2}:\d{2}:\d{2})\] (.*?): \u200E?(.*?)(?:\r?\n)/gmu;
@@ -13,6 +18,7 @@ const sondageRegex = /^SONDAGE  :\n(?:.*?)\n(?:\u200EOPTION  : (?:.*?) \(\d+
 const linkRegex = /https?:\/\/.+?(?:\/(?:.*?)(?:$|(?= |\n|\r))|$|(?= |\n|\r))/g;
 const capslockRegex = /^[A-Z][A-Z ]+$/;
 const soloEmotsRegex = /^(?:\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?(?:\u200D\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?)*)+$/u;
+const biereRegex = /bi(?:e|è)re/gi;
 
 // Init
 let results = {}
@@ -91,6 +97,14 @@ resultSoloEmots.addEventListener('click', () => {
     showClassement(resultSoloEmots.innerText, results.soloEmots);
 });
 
+resultDodoBtn.addEventListener('click', () => {
+    showClassement(resultDodoBtn.innerText, results.dodo);
+});
+
+resultBiereBtn.addEventListener('click', () => {
+    showClassement(resultBiereBtn.innerText, results.biere);
+});
+
 // Fonctionnement
 function decompose(chat) {
     const decomposition = [];
@@ -139,7 +153,9 @@ function analyse(sorted) {
         sondages: {},
         link: {},
         capslock: {},
-        soloEmots: {}
+        soloEmots: {},
+        dodo: {},
+        biere: {}
     }
     Object.entries(sorted).forEach(([person, messages]) => {
         messages.forEach(message => {
@@ -186,6 +202,24 @@ function analyse(sorted) {
                     results.soloEmots[person] = 1;
                 } else {
                     results.soloEmots[person] += 1;
+                }
+            }
+            // dodo
+            const isDodoTime = dodoHours.includes(Number(message.hour[0, 2]));
+            if (isDodoTime) {
+                if (!isNumber(results.dodo[person])) {
+                    results.dodo[person] = 1;
+                } else {
+                    results.dodo[person] += 1;
+                }
+            }
+            // Biere
+            const biereMentions = [...message.content.matchAll(biereRegex)];
+            if (biereMentions.length > 0) {
+                if (!isNumber(results.biere[person])) {
+                    results.biere[person] = biereMentions;
+                } else {
+                    results.biere[person] += biereMentions;
                 }
             }
         });
