@@ -41,6 +41,7 @@ function showClassement(title, classement) {
     div.classList.add('classement')
 
     const crossBtn = document.createElement('button');
+    crossBtn.classList.add('cross-btn');
     crossBtn.innerText = 'X';
     crossBtn.addEventListener('click', () => {
         div.remove();
