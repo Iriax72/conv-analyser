@@ -205,7 +205,7 @@ function analyse(sorted) {
                 }
             }
             // dodo
-            const isDodoTime = dodoHours.includes(Number(message.hour[0, 2]));
+            const isDodoTime = dodoHours.includes(Number(message.hour.slice(0, 2)));
             if (isDodoTime) {
                 if (!isNumber(results.dodo[person])) {
                     results.dodo[person] = 1;
