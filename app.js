@@ -4,6 +4,7 @@ const resultEmotBtn = document.querySelector('button#result-emot');
 const resultSondageBtn = document.querySelector('button#result-sondage');
 const resultsLinkBtn = document.querySelector('button#result-link');
 const resultCapslock = document.querySelector('button#result-capslock');
+const resultSoloEmots = document.querySelector('buttom#solo-emots')
 
 // Regex
 const messageRegex = /^\u200E?\[(\d{2}\.\d{2}\.\d{2}) (\d{2}:\d{2}:\d{2})\] (.*?): \u200E?(.*?)(?:\r?\n)/gmu;
@@ -11,6 +12,7 @@ const emotRegex = /\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?(?:\u
 const sondageRegex = /^SONDAGE  :\n(?:.*?)\n(?:\u200EOPTION  : (?:.*?) \(\d+ votes?\)(?:\n|$))+$/u;
 const linkRegex = /https?:\/\/.+?(?:\/(?:.*?)(?:$|(?= |\n|\r))|$|(?= |\n|\r))/g;
 const capslockRegex = /^[A-Z][A-Z ]+$/;
+const soloEmotsRegex = /^\p{Extended_Pictographic}(?:\u{1D3FB}-\u{1F3FF}|\uFE0F)?(?:\u200D\p{Extended_Pictographix}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?)+$/u;
 
 // Init
 let results = {}
@@ -83,7 +85,11 @@ resultsLinkBtn.addEventListener('click', () => {
 
 resultCapslock.addEventListener('click', () => {
     showClassement(resultCapslock.innerText, results.capslock);
-})
+});
+
+resultSoloEmots.addEventListener('click', () => {
+    showClassement(resultSoloEmots.innerText, results.soloEmots);
+});
 
 // Fonctionnement
 function decompose(chat) {
@@ -132,7 +138,8 @@ function analyse(sorted) {
         emot: {},
         sondages: {},
         link: {},
-        capslock: {}
+        capslock: {},
+        soloEmots: {}
     }
     Object.entries(sorted).forEach(([person, messages]) => {
         messages.forEach(message => {
@@ -170,6 +177,15 @@ function analyse(sorted) {
                     results.capslock[person] = 1;
                 } else {
                     results.capslock[person] += 1;
+                }
+            }
+            // Solo Emots
+            const isSoloEmots = soloEmotsRegex.test(message.content);
+            if (isSoloEmots) {
+                if (!isNumber(results.soloEmots[person])) {
+                    results.soloEmots[person] = 1;
+                } else {
+                    results.soloEmots[person] += 1;
                 }
             }
         });
