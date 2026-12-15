@@ -23,7 +23,7 @@ const capslockRegex = /^[A-Z][A-Z ]+$/;
 const soloEmotsRegex = /^(?:\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?(?:\u200D\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?)*)+$/u;
 const biereRegex = /bi(?:e|è)res?/gi;
 const htagRegex = /(?:^#|#[^ ])/;
-const motsRegex = /(?: |^)(.*?)(?: |$)/g;
+const motsRegex = /(?: |'|’|^)(.*?)(?:,|.|\?|!)?(?: |'|’|$)/g;
 
 // Init
 let results = {}
@@ -179,12 +179,6 @@ function analyse(sorted) {
         motUtilise: {}
     }
     Object.entries(sorted).forEach(([person, messages]) => {
-        const persons = [];
-        person.forEach(p => {
-            if (!persons.includes(p)) {
-                persons.push(p);
-            }
-        });
         messages.forEach(message => {
             // Emojis
             const emojis = [...message.content.matchAll(emotRegex)];
@@ -197,11 +191,10 @@ function analyse(sorted) {
             }
             // Diversite
             if (emojis.length > 0) {
-                if (results.diversite[person] instanceof Set) {
-                    results.diversite[person] = new Set(emojis);
-                } else {
-                    results.diversite[person].add(emojis);
+                if (!(results.diversite[person] instanceof Set)) {
+                    results.diversite[person] = new Set();
                 }
+                emojis.forEach(emot => results.diversite[person].add(emot[0]));
             }
             // Sondages
             const isSondage = sondageRegex.test(message.content);
