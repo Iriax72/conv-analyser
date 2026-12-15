@@ -63,6 +63,9 @@ function showClassement(title, classement) {
         ul.innerText = "Aucune donnée trouvée";
     } else {
         entries.forEach(([name, value]) => {
+            if (value instanceof Set) {
+                value = [...value].join(', ');
+            }
             const li = document.createElement('li');
             li.innerText = name + ':  ' + String(value);
             ul.appendChild(li);
