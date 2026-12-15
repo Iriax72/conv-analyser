@@ -8,6 +8,8 @@ const resultSoloEmots = document.querySelector('button#solo-emots');
 const resultDodoBtn = document.querySelector('button#dodo');
 const resultBiereBtn = document.querySelector('button#biere');
 const resultHTagBtn = document.querySelector('button#result-htag');
+const resultDiversiteBtn = document.querySelector('button#diversite');
+const resultMotUtiliseBtn = document.querySelector('button#mot-utilise');
 
 // Valeurs arbitraires
 const dodoHours = [23, 0, 1, 2, 3, 4, 5, 6]
@@ -21,6 +23,7 @@ const capslockRegex = /^[A-Z][A-Z ]+$/;
 const soloEmotsRegex = /^(?:\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?(?:\u200D\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?)*)+$/u;
 const biereRegex = /bi(?:e|è)res?/gi;
 const htagRegex = /(?:^#|#[^ ])/;
+const motsRegex = /(?: |^)(.*?)(?: |$)/g;
 
 // Init
 let results = {}
@@ -59,9 +62,9 @@ function showClassement(title, classement) {
     if (entries.length === 0) {
         ul.innerText = "Aucune donnée trouvée";
     } else {
-        entries.forEach(([person, stat]) => {
+        entries.forEach(([name, value]) => {
             const li = document.createElement('li');
-            li.innerText = person + ': ' + stat;
+            li.innerText = name + ':  ' + String(value);
             ul.appendChild(li);
         });
     }
@@ -110,6 +113,14 @@ resultBiereBtn.addEventListener('click', () => {
 
 resultHTagBtn.addEventListener('click', () => {
     showClassement(resultHTagBtn.innerText, results.htag);
+});
+
+resultDiversiteBtn.addEventListener('click', () => {
+    showClassement(resultDiversiteBtn.innerText, results.diversite);
+});
+
+resultMotUtiliseBtn.addEventListener('click', () => {
+    showClassement(resultMotUtiliseBtn.innerText, results.motUtilise)
 })
 
 // Fonctionnement
@@ -163,9 +174,17 @@ function analyse(sorted) {
         soloEmots: {},
         dodo: {},
         biere: {},
-        htag: {}
+        htag: {},
+        diversite: {},
+        motUtilise: {}
     }
     Object.entries(sorted).forEach(([person, messages]) => {
+        const persons = [];
+        person.forEach(p => {
+            if (!persons.includes(p)) {
+                persons.push(p);
+            }
+        });
         messages.forEach(message => {
             // Emojis
             const emojis = [...message.content.matchAll(emotRegex)];
@@ -176,13 +195,21 @@ function analyse(sorted) {
                     results.emot[person] += emojis.length;
                 }
             }
+            // Diversite
+            if (emojis.length > 0) {
+                if (results.diversite[person] instanceof Set) {
+                    results.diversite[person] = new Set(emojis);
+                } else {
+                    results.diversite[person].add(emojis);
+                }
+            }
             // Sondages
             const isSondage = sondageRegex.test(message.content);
             if (isSondage) {
                 if (!isNumber(results.sondages[person])) {
                     results.sondages[person] = 1;
                 } else {
-                    results.sondages[person] += 1;
+                    results.sondages[person]++;
                 }
             }
             // Liens
@@ -200,7 +227,7 @@ function analyse(sorted) {
                 if (!isNumber(results.capslock[person])) {
                     results.capslock[person] = 1;
                 } else {
-                    results.capslock[person] += 1;
+                    results.capslock[person]++;
                 }
             }
             // Solo Emots
@@ -209,7 +236,7 @@ function analyse(sorted) {
                 if (!isNumber(results.soloEmots[person])) {
                     results.soloEmots[person] = 1;
                 } else {
-                    results.soloEmots[person] += 1;
+                    results.soloEmots[person]++;
                 }
             }
             // dodo
@@ -218,7 +245,7 @@ function analyse(sorted) {
                 if (!isNumber(results.dodo[person])) {
                     results.dodo[person] = 1;
                 } else {
-                    results.dodo[person] += 1;
+                    results.dodo[person]++;
                 }
             }
             // Biere
@@ -236,9 +263,18 @@ function analyse(sorted) {
                 if (!isNumber(results.htag[person])) {
                     results.htag[person] = 1;
                 } else {
-                    results.htag[person] += 1;
+                    results.htag[person]++;
                 }
             }
+            // Mot utilisé
+            const mots = [...message.content.matchAll(motsRegex)];
+            mots.forEach(mot => {
+                if (!isNumber(results.motUtilise[mot])) {
+                    results.motUtilise[mot] = 1;
+                } else {
+                    results.motUtilise[mot]++;
+                }
+            });
         });
     });
     return results;
