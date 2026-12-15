@@ -23,7 +23,7 @@ const capslockRegex = /^[A-Z][A-Z ]+$/;
 const soloEmotsRegex = /^(?:\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?(?:\u200D\p{Extended_Pictographic}(?:\u{1F3FB}-\u{1F3FF}|\uFE0F)?)*)+$/u;
 const biereRegex = /bi(?:e|è)res?/gi;
 const htagRegex = /(?:^#|#[^ ])/;
-const motsRegex = /(?: |'|’|^)(.*?)(?:,|.|\?|!)?(?: |'|’|$)/g;
+const motsRegex = /(\p{L}+(?:-\p{L}+)?'?)/giu;
 
 // Init
 let results = {}
