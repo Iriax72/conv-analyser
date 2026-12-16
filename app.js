@@ -74,7 +74,7 @@ function showClassement(title, classement) {
             const li = document.createElement('li');
             let toShow = String(value);
             if (value instanceof Set) {
-                toShow = '(' + String(value.size) + ') ' + value;
+                toShow = '(' + String(value.size) + ') ' + toShow;
             }
             li.innerText = name + ':  ' + toShow;
             ul.appendChild(li);
