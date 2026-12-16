@@ -72,7 +72,11 @@ function showClassement(title, classement) {
                 value = [...value].join(', ');
             }
             const li = document.createElement('li');
-            li.innerText = name + ':  ' + String(value);
+            let toShow = String(value);
+            if (value instanceof Set) {
+                toShow = '(' + String(value.size) + ') ' + value;
+            }
+            li.innerText = name + ':  ' + toShow;
             ul.appendChild(li);
         });
     }
